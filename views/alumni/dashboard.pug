@@ -1,0 +1,89 @@
+extends ../layouts/main
+
+block content
+  .row
+    .col-12
+      h2.mb-4
+        i.bi.bi-house-door.me-2
+        | Welcome back, #{alumni ? alumni.personalInfo.firstName : 'User'}!
+  
+  //- Quick Stats
+  .row.g-3.mb-4
+    .col-md-3
+      .card.border-primary
+        .card-body
+          h6.text-muted Profile Completeness
+          h2.text-primary= completeness + '%'
+          .progress(style="height: 5px;")
+            .progress-bar.bg-primary(role="progressbar" style=`width: ${completeness}%`)
+    
+    .col-md-3
+      .card.border-success
+        .card-body
+          h6.text-muted Employment Status
+          h3.text-success= alumni ? alumni.currentEmployment.status : 'Not Set'
+          small.text-muted= alumni && alumni.currentEmployment.company ? alumni.currentEmployment.company : 'No company'
+    
+    .col-md-3
+      .card.border-info
+        .card-body
+          h6.text-muted Skills Listed
+          h2.text-info= alumni && alumni.skills ? alumni.skills.length : 0
+          small.text-muted Total skills
+    
+    .col-md-3
+      .card.border-warning
+        .card-body
+          h6.text-muted Graduation Year
+          h2.text-warning= alumni ? alumni.academicInfo.graduationYear : 'N/A'
+          small.text-muted Refactory Academy
+  
+  //- Quick Actions & Profile Tips
+  .row
+    .col-md-8.mb-4
+      .card
+        .card-header.bg-white
+          h5.mb-0
+            i.bi.bi-briefcase.me-2
+            | Quick Actions
+        .card-body
+          .d-grid.gap-2
+            a.btn.btn-outline-primary(href="/profile")
+              i.bi.bi-person-check.me-2
+              | Update My Profile
+            a.btn.btn-outline-success(href="/jobs")
+              i.bi.bi-briefcase.me-2
+              | Browse Job Opportunities
+            a.btn.btn-outline-info(href="/network")
+              i.bi.bi-people.me-2
+              | Connect with Alumni
+    
+    .col-md-4.mb-4
+      .card
+        .card-header.bg-white
+          h5.mb-0
+            i.bi.bi-lightbulb.me-2
+            | Profile Tips
+        .card-body
+          if completeness < 100
+            ul.list-unstyled
+              if !alumni || !alumni.personalInfo.phone
+                li.mb-2
+                  i.bi.bi-telephone.text-warning.me-2
+                  | Add your phone number
+              if !alumni || !alumni.personalInfo.location
+                li.mb-2
+                  i.bi.bi-geo-alt.text-warning.me-2
+                  | Add your location
+              if !alumni || !alumni.skills || alumni.skills.length === 0
+                li.mb-2
+                  i.bi.bi-star.text-warning.me-2
+                  | Add your skills
+              if !alumni || !alumni.currentEmployment.company
+                li.mb-2
+                  i.bi.bi-building.text-warning.me-2
+                  | Update employment info
+          else
+            .text-success
+              i.bi.bi-check-circle-fill.me-2
+              | Your profile is complete!

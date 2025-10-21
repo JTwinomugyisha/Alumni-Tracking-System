@@ -1,0 +1,13 @@
+extends ../layouts/main
+block content
+  .card
+    .card-body
+      h2= job.title
+      p= job.company
+      p= job.description
+      if !hasApplied
+        form(method="POST" action=`/jobs/${job._id}/apply`)
+          button.btn.btn-success(type="submit") Apply Now
+      else
+        p.text-success Already Applied
+        

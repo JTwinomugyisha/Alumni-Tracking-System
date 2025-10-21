@@ -1,0 +1,134 @@
+extends ../layouts/main
+
+block content
+  .row
+    .col-12
+      h2.mb-4
+        i.bi.bi-person.me-2
+        | My Profile
+  
+  if errors && errors.length > 0
+    .alert.alert-danger
+      each error in errors
+        p.mb-0= error
+  
+  if success
+    .alert.alert-success= success
+  
+  form(action="/profile" method="POST")
+    //- Personal Information
+    .card.mb-4
+      .card-header.bg-primary.text-white
+        h5.mb-0
+          i.bi.bi-person-circle.me-2
+          | Personal Information
+      .card-body
+        .row
+          .col-md-6.mb-3
+            label.form-label(for="firstName") First Name *
+            input.form-control#firstName(type="text" name="firstName" value=alumni ? alumni.personalInfo.firstName : '' required)
+          
+          .col-md-6.mb-3
+            label.form-label(for="lastName") Last Name *
+            input.form-control#lastName(type="text" name="lastName" value=alumni ? alumni.personalInfo.lastName : '' required)
+          
+          .col-md-6.mb-3
+            label.form-label(for="dateOfBirth") Date of Birth
+            input.form-control#dateOfBirth(type="date" name="dateOfBirth" value=alumni && alumni.personalInfo.dateOfBirth ? alumni.personalInfo.dateOfBirth.toISOString().split('T')[0] : '')
+          
+          .col-md-6.mb-3
+            label.form-label(for="gender") Gender
+            select.form-control#gender(name="gender")
+              option(value="") Select Gender
+              option(value="Male" selected=alumni && alumni.personalInfo.gender === 'Male') Male
+              option(value="Female" selected=alumni && alumni.personalInfo.gender === 'Female') Female
+              option(value="Other" selected=alumni && alumni.personalInfo.gender === 'Other') Other
+              option(value="Prefer not to say" selected=alumni && alumni.personalInfo.gender === 'Prefer not to say') Prefer not to say
+          
+          .col-md-6.mb-3
+            label.form-label(for="phone") Phone Number
+            input.form-control#phone(type="tel" name="phone" value=alumni ? alumni.personalInfo.phone : '' placeholder="+256...")
+          
+          .col-md-6.mb-3
+            label.form-label(for="location") Location
+            input.form-control#location(type="text" name="location" value=alumni ? alumni.personalInfo.location : '' placeholder="City, Country")
+    
+    //- Academic Information
+    .card.mb-4
+      .card-header.bg-success.text-white
+        h5.mb-0
+          i.bi.bi-mortarboard.me-2
+          | Academic Information
+      .card-body
+        .row
+          .col-md-6.mb-3
+            label.form-label(for="graduationYear") Graduation Year *
+            input.form-control#graduationYear(type="number" name="graduationYear" value=alumni ? alumni.academicInfo.graduationYear : '' required)
+          
+          .col-md-6.mb-3
+            label.form-label(for="formalEducation") Formal Education
+            select.form-control#formalEducation(name="formalEducation")
+              option(value="") Select Level
+              option(value="UCE or equivalent" selected=alumni && alumni.academicInfo.formalEducation === 'UCE or equivalent') UCE or equivalent
+              option(value="UACE or equivalent" selected=alumni && alumni.academicInfo.formalEducation === 'UACE or equivalent') UACE or equivalent
+              option(value="Certificate" selected=alumni && alumni.academicInfo.formalEducation === 'Certificate') Certificate
+              option(value="Diploma" selected=alumni && alumni.academicInfo.formalEducation === 'Diploma') Diploma
+              option(value="Bachelor's" selected=alumni && alumni.academicInfo.formalEducation === "Bachelor's") Bachelor's
+              option(value="Master's" selected=alumni && alumni.academicInfo.formalEducation === "Master's") Master's
+              option(value="PhD" selected=alumni && alumni.academicInfo.formalEducation === 'PhD') PhD
+          
+          .col-12.mb-3
+            label.form-label(for="certifications") Certifications (comma-separated)
+            input.form-control#certifications(type="text" name="certifications" value=alumni && alumni.academicInfo.certifications ? alumni.academicInfo.certifications.join(', ') : '' placeholder="AWS Certified, Google Analytics, etc.")
+    
+    //- Employment Information
+    .card.mb-4
+      .card-header.bg-info.text-white
+        h5.mb-0
+          i.bi.bi-briefcase.me-2
+          | Employment Information
+      .card-body
+        .row
+          .col-md-6.mb-3
+            label.form-label(for="employmentStatus") Employment Status *
+            select.form-control#employmentStatus(name="employmentStatus" required)
+              option(value="No" selected=alumni && alumni.currentEmployment.status === 'No') Not Employed
+              option(value="Freelance / Gigs" selected=alumni && alumni.currentEmployment.status === 'Freelance / Gigs') Freelance / Gigs
+              option(value="Employed" selected=alumni && alumni.currentEmployment.status === 'Employed') Employed
+          
+          .col-md-6.mb-3
+            label.form-label(for="company") Company
+            input.form-control#company(type="text" name="company" value=alumni ? alumni.currentEmployment.company : '')
+          
+          .col-md-6.mb-3
+            label.form-label(for="position") Position/Title
+            input.form-control#position(type="text" name="position" value=alumni ? alumni.currentEmployment.position : '')
+          
+          .col-md-6.mb-3
+            label.form-label(for="startDate") Start Date
+            input.form-control#startDate(type="date" name="startDate" value=alumni && alumni.currentEmployment.startDate ? alumni.currentEmployment.startDate.toISOString().split('T')[0] : '')
+          
+          .col-md-6.mb-3
+            label.form-label(for="workRelevance") Work Relevance to Refactory Skills
+            select.form-control#workRelevance(name="workRelevance")
+              option(value="") Select
+              option(value="Relevant" selected=alumni && alumni.currentEmployment.workRelevance === 'Relevant') Relevant
+              option(value="Somewhat Relevant" selected=alumni && alumni.currentEmployment.workRelevance === 'Somewhat Relevant') Somewhat Relevant
+              option(value="Not Relevant" selected=alumni && alumni.currentEmployment.workRelevance === 'Not Relevant') Not Relevant
+          
+          .col-md-6.mb-3
+            label.form-label(for="salaryRange") Salary Range (Optional)
+            select.form-control#salaryRange(name="salaryRange")
+              option(value="") Prefer not to say
+              option(value="Below 500k" selected=alumni && alumni.currentEmployment.salaryRange === 'Below 500k') Below 500k UGX
+              option(value="500k-1M" selected=alumni && alumni.currentEmployment.salaryRange === '500k-1M') 500k - 1M UGX
+              option(value="1M-2M" selected=alumni && alumni.currentEmployment.salaryRange === '1M-2M') 1M - 2M UGX
+              option(value="2M-5M" selected=alumni && alumni.currentEmployment.salaryRange === '2M-5M') 2M - 5M UGX
+              option(value="Above 5M" selected=alumni && alumni.currentEmployment.salaryRange === 'Above 5M') Above 5M UGX
+    
+    .d-grid.gap-2.d-md-flex.justify-content-md-end
+      button.btn.btn-primary.btn-lg(type="submit")
+        i.bi.bi-check-circle.me-2
+        | Save Profile
+      a.btn.btn-outline-secondary.btn-lg(href="/dashboard") Cancel
+      

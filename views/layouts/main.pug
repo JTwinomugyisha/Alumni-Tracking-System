@@ -1,0 +1,33 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title || 'Alumni Tracking System'
+    
+    //- Bootstrap CSS
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet")
+    //- Bootstrap Icons
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet")
+    //- Custom CSS
+    link(href="/css/styles.css" rel="stylesheet")
+    
+  body
+    //- Navigation (if user is logged in)
+    if user
+      include ../partials/navbar
+    
+    //- Main content
+    main.container.mt-4
+      block content
+    
+    //- Footer
+    include ../partials/footer
+    
+    //- Bootstrap JS
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")
+    //- Chart.js (for analytics)
+    script(src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js")
+    //- Custom JS
+    block scripts
+    

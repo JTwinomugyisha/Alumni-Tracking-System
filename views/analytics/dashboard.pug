@@ -1,0 +1,14 @@
+extends ../layouts/main
+block content
+  h2 Analytics Dashboard
+  .row
+    .col-md-3
+      .card
+        .card-body
+          h3= totalAlumni
+          p Total Alumni
+    .col-md-3
+      .card
+        .card-body
+          h3= employmentRate + '%'
+          p Employment Rate

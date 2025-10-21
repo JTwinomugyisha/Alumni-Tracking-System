@@ -1,0 +1,11 @@
+extends ../layouts/main
+block content
+  h2 Alumni Network
+  .row
+    each alum in alumni
+      .col-md-4.mb-3
+        .card
+          .card-body
+            h5= alum.personalInfo.firstName + ' ' + alum.personalInfo.lastName
+            p Graduated: #{alum.academicInfo.graduationYear}
+            p= alum.currentEmployment.status

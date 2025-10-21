@@ -1,0 +1,81 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet")
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet")
+    
+  body.bg-light
+    .min-vh-100.d-flex.align-items-center.py-5
+      .container
+        .row.justify-content-center
+          .col-md-8.col-lg-6
+            .card.shadow
+              .card-body.p-5
+                .text-center.mb-4
+                  i.bi.bi-person-plus-fill.text-primary(style="font-size: 3rem;")
+                  h2.mt-3 Create Account
+                  p.text-muted Join the Refactory Alumni Network
+                
+                //- Display errors
+                if errors && errors.length > 0
+                  .alert.alert-danger
+                    each error in errors
+                      p.mb-0= error
+                
+                form(action="/auth/register" method="POST")
+                  .row
+                    .col-md-6.mb-3
+                      label.form-label(for="firstName") First Name
+                      input.form-control#firstName(type="text" name="firstName" required)
+                    
+                    .col-md-6.mb-3
+                      label.form-label(for="lastName") Last Name
+                      input.form-control#lastName(type="text" name="lastName" required)
+                  
+                  .mb-3
+                    label.form-label(for="email") Email Address
+                    input.form-control#email(type="email" name="email" placeholder="your.email@example.com" required)
+                  
+                  .mb-3
+                    label.form-label(for="graduationYear") Graduation Year
+                    select.form-control#graduationYear(name="graduationYear" required)
+                      option(value="") Select Year
+                      option(value="2025") 2025
+                      option(value="2024") 2024
+                      option(value="2023") 2023
+                      option(value="2022") 2022
+                      option(value="2021") 2021
+                      option(value="2020") 2020
+                  
+                  .row
+                    .col-md-6.mb-3
+                      label.form-label(for="password") Password
+                      input.form-control#password(type="password" name="password" placeholder="Min. 8 characters" required)
+                    
+                    .col-md-6.mb-3
+                      label.form-label(for="confirmPassword") Confirm Password
+                      input.form-control#confirmPassword(type="password" name="confirmPassword" placeholder="Re-enter password" required)
+                  
+                  .mb-3
+                    label.form-label(for="role") I am a...
+                    select.form-control#role(name="role" required)
+                      option(value="alumni" selected) Alumni
+                      option(value="employer") Employer
+                      option(value="staff") Staff
+                  
+                  .d-grid.mb-3
+                    button.btn.btn-primary.btn-lg(type="submit")
+                      i.bi.bi-check-circle.me-2
+                      | Register
+                  
+                  .text-center
+                    p.mb-0
+                      | Already have an account? 
+                      a(href="/auth/login") Login here
+                    
+                    a.text-muted.small(href="/") ← Back to Home
+    
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")

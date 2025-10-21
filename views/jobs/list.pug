@@ -1,0 +1,13 @@
+extends ../layouts/main
+block content
+  h2 Job Opportunities
+  .row
+    each job in jobs
+      .col-md-4.mb-3
+        .card.job-card
+          .card-body
+            h5= job.title
+            p.text-muted= job.company
+            p= job.location
+            a.btn.btn-primary(href=`/jobs/${job._id}`) View Details
+            
